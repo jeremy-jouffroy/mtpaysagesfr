@@ -126,6 +126,19 @@ const gtmSrc = import.meta.env.BASE_URL === '/' && site.gtmGatewayPath
         })(window, document, 'script', 'dataLayer', gtmId);
       }
     </script>
+    <!-- Amplitude (Browser SDK via CDN + Session Replay). La clé de projet est publique (ingestion seulement). -->
+    <script is:inline src="https://cdn.amplitude.com/script/fe848baad78327071238d3c022cddaaf.js"></script>
+    <script is:inline>
+      if (window.amplitude && window.sessionReplay) {
+        window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1, serverZone: 'US' }));
+        window.amplitude.init('fe848baad78327071238d3c022cddaaf', {
+          serverZone: 'US',
+          autocapture: true,
+        });
+      } else {
+        console.error('[amplitude] SDK non chargé — aucun événement ne sera envoyé');
+      }
+    </script>
     <meta name="description" content={description} />
     <meta name="facebook-domain-verification" content="0lakhp74dl6u2a7nxg00wvkseps71s" />
     <link rel="canonical" href={canonical} />
@@ -160,8 +173,9 @@ const gtmSrc = import.meta.env.BASE_URL === '/' && site.gtmGatewayPath
       <a class="btn btn--primary" href={url('devis/')}>Devis gratuit</a>
     </div>
     <script>
-      import { initCtaTracking } from '../scripts/tracking';
+      import { initCtaTracking, initLinkTracking } from '../scripts/tracking';
       initCtaTracking();
+      initLinkTracking();
     </script>
   </body>
 </html>

@@ -40,7 +40,8 @@ Code : `src/scripts/tracking.ts`, initialisation dans `src/layouts/Base.astro`.
 | Événement | Déclencheur | Paramètres |
 | --- | --- | --- |
 | `page_view` | Chaque page, dans le `<head>` | `page_type`, `page_path`, `page_title` |
-| `cta_click` | Clic sur un lien devis, téléphone ou email | `cta_type` (`quote` / `phone` / `email`), `cta_location` (`header`, `hero`, `service_sidebar`, `cta_band`, `mobile_bar`, `footer`, `content`), `cta_text`, `link_url` |
+| `cta_click` | Clic sur un lien devis, téléphone ou email | `cta_type` (`quote` / `phone` / `email`), `cta_location` (`header`, `hero`, `service_sidebar`, `cta_band`, `mobile_bar`, `footer`, `content`), `cta_text`, `link_url` (href complet et absolu) |
+| `link_click` | Clic sur n'importe quel lien (en plus de `cta_click` pour les CTA) | Mêmes propriétés que l'événement Amplitude `Link Clicked` : `link_type`, `link_location`, `link_text`, `link_url` (href complet et absolu, ex. `https://mtpaysages.fr/devis/?prestation=tonte`, `tel:+33…`), `link_domain`, `is_external` |
 | `generate_lead` | Demande de devis acceptée par Web3Forms, avant la redirection vers `/merci/` | `form_name`, `form_location`, `prestation` (et `services`, ancien nom), `name`, `postal_code`, `email`, `phone_number` |
 | `form_error` | Échec de l'envoi du formulaire | `form_name`, `form_location` |
 
@@ -63,6 +64,17 @@ Consent Mode v2 refusé par défaut. `generate_lead` utilise
 `eventCallback`, la redirection attend donc que GTM ait traité l'événement (1 s maximum). Avant d'activer un tag qui
 dépose des cookies : ajouter une bannière de consentement (CMP) qui met à jour le consentement, et compléter
 `src/pages/confidentialite.astro`.
+
+## Amplitude
+
+Chargé via CDN dans `src/layouts/Base.astro` (autocapture + Session Replay, région US), **sans attendre le
+consentement Axeptio** : à mentionner dans `src/pages/confidentialite.astro`. Aucune donnée personnelle n'est envoyée.
+
+| Événement | Déclencheur | Propriétés |
+| --- | --- | --- |
+| `Quote CTA Clicked` | Clic sur un lien vers `/devis/` (`src/scripts/tracking.ts`) | `link_url` (href complet et absolu) |
+| `Link Clicked` | Clic sur n'importe quel lien (`src/scripts/tracking.ts`) | `link_type` (`phone` / `email` / `social` / `google_reviews` / `header_nav` / `footer_nav` / `quote` / `internal` / `external`, dans cet ordre de priorité : un lien téléphone du header est `phone`), `link_location` (`header` / `footer` / `mobile_bar` / `hero` / `cta_band` / `service_sidebar` / `content`), `link_text`, `link_url` (href complet et absolu, ex. `https://mtpaysages.fr/devis/?prestation=tonte`, `tel:+33…`), `link_domain`, `is_external` |
+| `Lead Completed` | Demande de devis acceptée par Web3Forms, avant la redirection vers `/merci/` (`src/components/QuoteForm.astro`) | `form_name`, `form_location`, `services` (liste), `service_count`, `prefilled_service`, `garden_size`, `postal_code`, `location_input` (`postal_code` / `commune`), `preferred_contact` (`email` / `sms` / `phone`), `has_phone`, `phone_valid`, `has_message`, `message_length` |
 
 ## Mise en ligne
 

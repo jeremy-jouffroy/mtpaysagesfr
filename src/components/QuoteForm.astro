@@ -143,6 +143,29 @@ const prestations = [
         const field = (name: string) => String(new FormData(form).get(name) ?? '').trim();
         const checked = [...form.querySelectorAll<HTMLInputElement>('input[name="Prestations"]:checked')].map((cb) => cb.value);
         const prestation = checked.length ? checked.join(', ') : 'non précisé';
+        // Amplitude : pas de données personnelles (ni nom, ni email, ni téléphone, ni texte libre).
+        const message = field('Message');
+        const contact = field('Contact préféré');
+        const postalCode = extractPostalCode(field('Commune'));
+        const ampSent =
+          window.amplitude?.track('Lead Completed', {
+            form_name: 'devis',
+            form_location: location.pathname,
+            services: checked,
+            service_count: checked.length,
+            prefilled_service: pre ?? null,
+            garden_size: field('Surface') || 'Je ne sais pas',
+            postal_code: postalCode || null,
+            location_input: postalCode ? 'postal_code' : 'commune',
+            preferred_contact: contact.includes('SMS') ? 'sms' : contact.includes('téléphone') ? 'phone' : 'email',
+            has_phone: Boolean(field('Téléphone')),
+            phone_valid: Boolean(toE164FR(field('Téléphone'))),
+            has_message: message.length > 0,
+            message_length: message.length,
+          }).promise ?? Promise.resolve();
+        // Ne pas rediriger avant l'envoi Amplitude (1 s maximum), en plus du délai GTM.
+        const redirect = () =>
+          Promise.race([ampSent, new Promise((r) => setTimeout(r, 1000))]).then(() => (location.href = thanks));
         trackThen(
           {
             event: 'generate_lead',
@@ -155,7 +178,7 @@ const prestations = [
             email: field('email').toLowerCase(),
             phone_number: toE164FR(field('Téléphone')),
           },
-          () => (location.href = thanks),
+          redirect,
         );
       } catch {
         track({ event: 'form_error', form_name: 'devis', form_location: location.pathname });
