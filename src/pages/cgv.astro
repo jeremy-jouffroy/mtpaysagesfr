@@ -20,7 +20,7 @@ import { site } from '../config/site';
 
   <h2>4. Prix et paiement</h2>
   <p>
-    Les prix sont indiqués TTC. [Conditions d’acompte pour les travaux de création.] Paiement à réception de facture
+    Les prix sont indiqués TTC. Pour les travaux de création et d’aménagement, un acompte de 30 % est demandé à la signature du devis, le solde étant réglé à la fin du chantier. Paiement à réception de facture
     par virement, chèque, carte bancaire, CESU préfinancé{site.sap.avanceImmediate && ' ou via le service d’avance immédiate de l’URSSAF'}.
   </p>
 
@@ -31,8 +31,21 @@ import { site } from '../config/site';
   </p>
 
   <h2>6. Contrats d’entretien</h2>
-  <p>[Durée, reconduction, résiliation, révision des prix, report des passages en cas d’intempéries.]</p>
+  <p>
+    Les contrats d’entretien sont conclus pour une durée d’un an et se renouvellent par tacite reconduction pour une
+    nouvelle période d’un an. Chaque partie peut y mettre fin par courrier ou par email, avec un préavis d’un mois.
+    Conformément à l’article L.215-1 du Code de la consommation, le client particulier est informé par écrit, au plus tôt
+    trois mois et au plus tard un mois avant la fin de la période, de sa possibilité de ne pas reconduire le contrat.
+  </p>
+  <p>
+    Les tarifs peuvent être révisés une fois par an, à la date anniversaire du contrat ; le client en est informé au moins
+    un mois à l’avance et peut résilier le contrat s’il refuse la révision. Les passages empêchés par les intempéries sont
+    reportés à la première date favorable.
+  </p>
 
   <h2>7. Garanties</h2>
-  <p>[Garantie de reprise des végétaux : conditions et durée.] [Garantie décennale pour les ouvrages concernés : assureur et numéro de police.]</p>
+  <p>
+    {site.legal.companyName} est assurée en responsabilité civile professionnelle auprès de {site.legal.insurer}.
+    Les végétaux fournis et plantés ne font pas l’objet d’une garantie de reprise.
+  </p>
 </Legal>
