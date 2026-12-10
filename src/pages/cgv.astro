@@ -3,11 +3,6 @@ import Legal from '../layouts/Legal.astro';
 import { site } from '../config/site';
 ---
 <Legal title="Conditions générales de vente" description={`Conditions générales de vente de ${site.name} : devis, droit de rétractation, paiement, crédit d’impôt et garanties pour vos travaux de jardin.`}>
-  <p class="placeholder-note">
-    TODO : trame de base à compléter et à faire valider par un professionnel (expert-comptable, juriste ou organisation
-    professionnelle comme l’Unep). Elle ne remplace pas un conseil juridique.
-  </p>
-
   <h2>1. Objet</h2>
   <p>Les présentes conditions s’appliquent aux prestations d’entretien et d’aménagement de jardins réalisées par {site.legal.companyName} pour ses clients particuliers et professionnels.</p>
 
@@ -40,10 +35,4 @@ import { site } from '../config/site';
 
   <h2>7. Garanties</h2>
   <p>[Garantie de reprise des végétaux : conditions et durée.] [Garantie décennale pour les ouvrages concernés : assureur et numéro de police.]</p>
-
-  <h2>8. Médiation</h2>
-  <p>
-    En cas de litige, le client peut recourir gratuitement au médiateur de la consommation :
-    <a href={site.legal.mediator.url}>{site.legal.mediator.name}</a>.
-  </p>
 </Legal>
