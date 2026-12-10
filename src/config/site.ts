@@ -88,7 +88,6 @@ export const site = {
   // Services à la personne : passer à false si l'entreprise n'est pas déclarée SAP
   sap: {
     enabled: true,
-    number: '[SAP000000000]', // TODO : numéro de déclaration NOVA
     avanceImmediate: true, // MT Paysages pratique l'avance immédiate URSSAF
   },
 
